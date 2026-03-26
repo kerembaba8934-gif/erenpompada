@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ErenPOMPADA</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
+
+/* giriş */
+
+#ageScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.logo{
+font-size:40px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.logo span{
+background:#f90;
+padding:5px 10px;
+border-radius:4px;
+color:black;
+}
+
+.btn{
+width:260px;
+padding:15px;
+margin:10px;
+background:#222;
+border:2px solid #f90;
+color:white;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#f90;
+color:black;
+}
+
+/* üst menu */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#111;
+padding:15px;
+}
+
+.menu{
+display:flex;
+gap:15px;
+}
+
+.menu div{
+cursor:pointer;
+color:#bbb;
+}
+
+.menu div:hover{
+color:#f90;
+}
+
+/* video grid */
+
+.container{
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+gap:15px;
+}
+
+.card{
+background:#181818;
+border-radius:10px;
+overflow:hidden;
+cursor:pointer;
+}
+
+.card img{
+width:100%;
+}
+
+.title{
+padding:10px;
+font-size:14px;
+}
+
+iframe{
+width:100%;
+height:400px;
+border:none;
+margin-top:20px;
+}
+
+.lang{
+position:absolute;
+top:15px;
+left:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- +18 -->
+
+<div id="ageScreen">
+
+<select class="lang" onchange="changeLang(this.value)">
+<option value="tr">Türkçe</option>
+<option value="en">English</option>
+</select>
+
+<div class="logo">
+Eren<span>POMPADA</span>
+</div>
+
+<h2 id="t1">Bu bir yetişkin sitesidir</h2>
+
+<p id="t2">
+18 yaşından büyük olduğunuzu onaylıyorsunuz.
+</p>
+
+<button class="btn" onclick="enterSite()" id="b1">
+18+ GİR
+</button>
+
+<button class="btn" onclick="exitSite()" id="b2">
+18- ÇIKIŞ
+</button>
+
+</div>
+
+<!-- menu -->
+
+<header>
+
+<div class="logo">
+Eren<span>POMPADA</span>
+</div>
+
+<div class="menu">
+
+<div>Popüler</div>
+<div>Yeni</div>
+<div>Kategoriler</div>
+
+</div>
+
+</header>
+
+
+<div class="container">
+
+<h2>🔥 Popüler Videolar</h2>
+
+<div class="grid" id="videoList">
+
+<!-- video kart -->
+
+<div class="card" onclick="play('n2fzf7')">
+
+<img src="https://i.imgur.com/6XKQJ5R.jpg">
+
+<div class="title">
+Video başlığı
+</div>
+
+</div>
+
+
+</div>
+
+<iframe id="player"></iframe>
+
+</div>
+
+
+<script>
+
+/* video */
+
+function play(code){
+
+document.getElementById("player").src=
+"https://streamable.com/e/"+code+"?autoplay=1";
+
+}
+
+/* giriş */
+
+function enterSite(){
+
+document.getElementById("ageScreen").style.display="none";
+
+}
+
+function exitSite(){
+
+location.href="https://google.com";
+
+}
+
+/* dil */
+
+function changeLang(l){
+
+if(l=="en"){
+
+t1.innerText="This is an adult website";
+
+t2.innerText="You must be 18 years or older.";
+
+b1.innerText="ENTER";
+
+b2.innerText="EXIT";
+
+}
+
+else{
+
+t1.innerText="Bu bir yetişkin sitesidir";
+
+t2.innerText="18 yaşından büyük olmalısınız";
+
+b1.innerText="GİR";
+
+b2.innerText="ÇIKIŞ";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
